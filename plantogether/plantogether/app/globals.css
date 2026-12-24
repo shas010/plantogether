@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #5446e8; --color-brand-dark: #3f31c4; --color-violet: #8b5cf6; --color-sky: #e8efff;
+  --color-coral: #ff7a66; --color-sun: #ffd166; --color-mint: #5fd6a8; --color-ink: #1d1b36; --color-muted: #66647e;
+}
+body { background: #f8f8fc; color: var(--color-ink); }
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-px hover:bg-brand-dark disabled:pointer-events-none disabled:opacity-50; }
+  .btn-ghost { @apply bg-sky text-brand hover:bg-indigo-100; }
+  .btn-danger { @apply bg-rose-50 text-rose-700 hover:bg-rose-100; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full bg-sky px-2.5 py-0.5 text-xs font-medium text-brand; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
